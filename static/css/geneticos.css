@@ -5,6 +5,10 @@
     margin: 0 auto;
 }
 
+.geneticos-content * {
+    color: #ffffff; /* Fuerzamos el color del texto a blanco puro */
+}
+
 /* Gráficos */
 .chart-container {
     background: #1a1a1a;
@@ -12,6 +16,7 @@
     border-radius: 8px;
     padding: 15px;
     margin-bottom: 20px;
+    color: #ffffff;
 }
 
 /* Secuencia de ADN/ARN */
@@ -29,7 +34,7 @@
 
 .controls label {
     font-weight: 600;
-    color: #cccccc;
+    color: #ffffff;
     margin-bottom: 5px;
     display: block;
 }
@@ -37,13 +42,17 @@
 .controls input, .controls select {
     background: #1a1a1a;
     border: 1px solid #555;
-    color: white;
+    color: #ffffff;
 }
 
 .controls input:focus, .controls select:focus {
     background: #2d2d2d;
     border-color: #4ECDC4;
-    color: white;
+    color: #ffffff;
+}
+
+.base-a, .base-c, .base-g, .base-u {
+    color: inherit; /* Permite que mantengan los colores definidos más abajo */
 }
 
 /* Colores específicos para bases */
@@ -51,6 +60,7 @@
 .base-c { color: #4ECDC4; }  /* Citosina */
 .base-g { color: #45B7D1; }  /* Guanina */
 .base-u { color: #96CEB4; }  /* Uracilo */
+
 
 /* Botones personalizados */
 .btn-primary {
@@ -89,6 +99,7 @@
     text-align: center;
     border: 1px solid #444;
     overflow-x: auto;
+    color: #ffffff;
 }
 
 .math-display .MathJax {
@@ -131,6 +142,7 @@
     background: #363636 !important;
     border: 1px solid #555;
     transition: transform 0.3s ease;
+    color: #ffffff;
 }
 
 .card.bg-secondary:hover {
