@@ -12,6 +12,7 @@
     border-radius: 8px;
     padding: 15px;
     margin-bottom: 20px;
+    color: #ffffff;
 }
 
 /* Controles */
@@ -23,7 +24,7 @@
 
 .controls label {
     font-weight: 600;
-    color: #cccccc;
+    color: #ffffff;
     margin-bottom: 5px;
     display: block;
 }
@@ -31,24 +32,26 @@
 .controls input, .controls select {
     background: #1a1a1a;
     border: 1px solid #555;
-    color: white;
+    color: #ffffff;
 }
 
 .controls input:focus, .controls select:focus {
     background: #2d2d2d;
     border-color: #2196F3;
-    color: white;
+    color: #ffffff;
 }
 
 /* Cartas de estadísticas */
 .card.bg-secondary {
     background: #363636 !important;
     border: 1px solid #555;
+    color: #ffffff;
 }
 
 .card.bg-dark {
     background: #2d2d2d !important;
     border: 1px solid #444;
+    color: #ffffff;
 }
 
 /* Botones personalizados */
@@ -128,7 +131,7 @@
 
 /* Tooltips personalizados */
 [data-bs-toggle="tooltip"] {
-    border-bottom: 1px dotted #666;
+    border-bottom: 1px dotted #ffffff;
     cursor: help;
 }
 
@@ -136,4 +139,14 @@
 .spinner-border {
     width: 3rem;
     height: 3rem;
+}
+
+/* --- ADICIÓN --- */
+.servidores-content * {
+    color: #ffffff; /* Texto muy claro para asegurar visibilidad en fondo oscuro */
+}
+
+/* Excepciones si hay elementos interactivos que no deben ser blanco puro */
+.servidores-content a:link, .servidores-content a:visited {
+    color: #2196F3; /* Color primario para enlaces, por ejemplo */
 }
