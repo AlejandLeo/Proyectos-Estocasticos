@@ -1,0 +1,323 @@
+{% extends "base.html" %}
+
+{% block title %}Análisis de Servidores - NASA HTTP Logs{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/servidores.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    <!-- Título principal -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb bg-dark">
+                    <li class="breadcrumb-item"><a href="{{ url_for('index') }}" class="text-light">Inicio</a></li>
+                    <li class="breadcrumb-item active text-light">Servidores</li>
+                </ol>
+            </nav>
+            <h1 class="display-4 fw-bold text-light">ANÁLISIS DE CARGA Y FALLOS DE SERVIDORES</h1>
+            <p class="lead text-light">Modelado con Procesos No Homogéneos - NASA HTTP Logs</p>
+        </div>
+    </div>
+
+    <!-- CONTENIDO DEL PROYECTO -->
+    <div class="servidores-content">
+        
+        <!-- SECCIÓN 1: INTRODUCCIÓN -->
+        <section class="card bg-dark text-light mb-4">
+            <div class="card-body">
+                <h2 class="card-title h1">INTRODUCCIÓN</h2>
+                <div class="theory-content">
+                    <p>El análisis de logs HTTP de servidores web permite identificar patrones de uso, prever fallos y optimizar recursos. Este proyecto simula datos basados en patrones reales de servidores de la NASA, aplicando <strong>procesos estocásticos no homogéneos</strong> para modelar la carga y fallos del sistema.</p>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <div class="card bg-secondary">
+                                <div class="card-body">
+                                    <h4>Objetivos del Proyecto</h4>
+                                    <ul>
+                                        <li>Identificar patrones temporales en la carga del servidor</li>
+                                        <li>Modelar tasas de fallos usando procesos de Poisson no homogéneos</li>
+                                        <li>Simular escenarios de carga y fallos</li>
+                                        <li>Proponer estrategias de optimización</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card bg-secondary">
+                                <div class="card-body">
+                                    <h4>Metodología</h4>
+                                    <ul>
+                                        <li><strong>Análisis Exploratorio:</strong> Patrones horarios y diarios</li>
+                                        <li><strong>Modelado Estadístico:</strong> Test T-Student, regresión polinomial</li>
+                                        <li><strong>Simulación Estocástica:</strong> Distribución de Poisson</li>
+                                        <li><strong>Visualización Interactiva:</strong> Gráficos en tiempo real</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: CONTROLES INTERACTIVOS -->
+        <section class="card bg-dark text-light mb-4">
+            <div class="card-body">
+                <h2 class="card-title h1">CONTROLES DE SIMULACIÓN</h2>
+                
+                <div class="controls bg-secondary p-4 rounded mb-4">
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <label class="form-label">Días a analizar:</label>
+                            <input type="number" id="dias-analisis" class="form-control" value="30" min="7" max="90">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Inicio horario laboral:</label>
+                            <input type="number" id="inicio-laboral" class="form-control" value="9" min="0" max="23">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Fin horario laboral:</label>
+                            <input type="number" id="fin-laboral" class="form-control" value="17" min="0" max="23">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Factor de carga:</label>
+                            <input type="range" id="factor-carga" class="form-range" min="0.5" max="2" step="0.1" value="1">
+                            <span id="factor-carga-value">1.0x</span>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-3">
+                        <div class="col-12 text-center">
+                            <button id="btn-actualizar" class="btn btn-primary btn-lg me-2">
+                                <i class="fas fa-sync-alt me-2"></i>Actualizar Análisis
+                            </button>
+                            <button id="btn-simular" class="btn btn-success btn-lg">
+                                <i class="fas fa-play me-2"></i>Ejecutar Simulación
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="simulacion-status" class="text-center mt-3 text-light"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: GRÁFICOS INTERACTIVOS -->
+        <section class="card bg-dark text-light mb-4">
+            <div class="card-body">
+                <h2 class="card-title h1">VISUALIZACIONES INTERACTIVAS</h2>
+                
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <h4>Carga del Servidor por Hora</h4>
+                        <div id="grafico-carga-hora" class="chart-container" style="height: 300px;"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <h4>Fallos del Servidor por Hora</h4>
+                        <div id="grafico-fallos-hora" class="chart-container" style="height: 300px;"></div>
+                    </div>
+                </div>
+                
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        <h4>Modelo de Poisson No Homogéneo</h4>
+                        <div id="grafico-modelo-poisson" class="chart-container" style="height: 350px;"></div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-12">
+                        <h4>Simulación de una Semana</h4>
+                        <div id="grafico-simulacion-semana" class="chart-container" style="height: 400px;"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: ANÁLISIS ESTADÍSTICO -->
+        <section class="card bg-dark text-light mb-4">
+            <div class="card-body">
+                <h2 class="card-title h1">ANÁLISIS ESTADÍSTICO</h2>
+                
+                <div class="row" id="estadisticas-container">
+                    <!-- Se llena dinámicamente con JavaScript -->
+                    <div class="col-md-6 text-center">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Cargando...</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <div class="card bg-secondary">
+                            <div class="card-body">
+                                <h4>Test de Hipótesis - T-Student</h4>
+                                <div id="test-estadistico" class="text-center">
+                                    <!-- Resultados del test -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 5: TEORÍA DE PROCESOS NO HOMOGÉNEOS -->
+        <section class="card bg-dark text-light mb-4">
+            <div class="card-body">
+                <h2 class="card-title h1">MARCO TEÓRICO</h2>
+                
+                <div class="theory-content">
+                    <h4>Proceso de Poisson No Homogéneo</h4>
+                    <p>Un proceso de Poisson no homogéneo es una generalización del proceso de Poisson clásico donde la tasa de ocurrencia λ(t) varía con el tiempo.</p>
+                    
+                    <div class="card bg-secondary mt-3">
+                        <div class="card-body">
+                            <h5>Ecuación General</h5>
+                            <div class="math-display">
+                                $$ P(N(t) = n) = \frac{\left(\int_0^t \lambda(s) ds\right)^n}{n!} e^{-\int_0^t \lambda(s) ds} $$
+                            </div>
+                            <p>Donde λ(t) es la función de intensidad que varía con el tiempo.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <div class="card bg-secondary">
+                                <div class="card-body">
+                                    <h5>Aplicación a Servidores</h5>
+                                    <p>Para modelar fallos en servidores:</p>
+                                    <ul>
+                                        <li><strong>λ(t) alta:</strong> Horarios de alta carga (9am-5pm)</li>
+                                        <li><strong>λ(t) baja:</strong> Horarios de baja carga (noches, fines de semana)</li>
+                                        <li><strong>Modelo polinomial:</strong> Ajuste de λ(t) con regresión</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card bg-secondary">
+                                <div class="card-body">
+                                    <h5>Ventajas del Modelo</h5>
+                                    <ul>
+                                        <li>Captura patrones temporales realistas</li>
+                                        <li>Permite pronósticos más precisos</li>
+                                        <li>Facilita planificación de mantenimiento</li>
+                                        <li>Optimización de recursos</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 6: RECOMENDACIONES -->
+        <section class="card bg-dark text-light mb-4">
+            <div class="card-body">
+                <h2 class="card-title h1">RECOMENDACIONES PRÁCTICAS</h2>
+                
+                <div class="row" id="recomendaciones-container">
+                    <!-- Se llena dinámicamente -->
+                    <div class="col-md-4">
+                        <div class="card bg-success text-light h-100">
+                            <div class="card-body">
+                                <h4>Mantenimiento</h4>
+                                <p>Programar mantenimiento preventivo entre 00:00-08:00 para minimizar impacto en usuarios.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card bg-warning text-dark h-100">
+                            <div class="card-body">
+                                <h4>Escalado</h4>
+                                <p>Implementar auto-scaling durante horario laboral (9am-5pm) para manejar picos de carga.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card bg-info text-light h-100">
+                            <div class="card-body">
+                                <h4>Monitoreo</h4>
+                                <p>Aumentar frecuencia de monitoreo en horarios críticos para detección temprana de fallos.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <div class="card bg-secondary">
+                            <div class="card-body">
+                                <h4>Métricas de Impacto Esperado</h4>
+                                <div class="row text-center" id="metricas-impacto">
+                                    <div class="col-md-3">
+                                        <h3 id="reduccion-fallos">-30%</h3>
+                                        <p>Reducción de fallos</p>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <h3 id="mejora-disponibilidad">+15%</h3>
+                                        <p>Mejora disponibilidad</p>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <h3 id="optimizacion-recursos">-20%</h3>
+                                        <p>Optimización recursos</p>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <h3 id="aumento-uptime">+99.9%</h3>
+                                        <p>Uptime esperado</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<!-- Plotly.js -->
+<script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
+
+<!-- Scripts específicos para servidores -->
+<script src="{{ url_for('static', filename='js/servidores/main.js') }}"></script>
+
+<!-- Inicialización -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('=== SISTEMA DE SERVIDORES INICIADO ===');
+    
+    // Inicializar controladores
+    inicializarControles();
+    
+    // Cargar datos iniciales
+    cargarAnalisisInicial();
+    
+    // Configurar event listeners
+    document.getElementById('btn-actualizar').addEventListener('click', cargarAnalisisCompleto);
+    document.getElementById('btn-simular').addEventListener('click', ejecutarSimulacion);
+    document.getElementById('factor-carga').addEventListener('input', function() {
+        document.getElementById('factor-carga-value').textContent = this.value + 'x';
+    });
+    
+    // Test de conexión API
+    fetch('/servidores/api/datos-simulados?dias=7')
+        .then(response => {
+            console.log('API Status:', response.status);
+            return response.json();
+        })
+        .then(data => console.log('API Test:', data.status))
+        .catch(err => console.error('API Error:', err));
+});
+</script>
+{% endblock %}
