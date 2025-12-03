@@ -1,0 +1,872 @@
+{% extends "base.html" %}
+
+{% block title %}Movimiento Browniano en Finanzas{% endblock %}
+
+{% block styles %}
+<!-- Estilos específicos para finanzas -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/finanzas.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    <!-- Título principal -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Inicio</a></li>
+                    <li class="breadcrumb-item active">Finanzas</li>
+                </ol>
+            </nav>
+            <h1 class="display-4 fw-bold">MOVIMIENTO BROWNIANO EN PREDICCIÓN DE PRECIOS FINANCIEROS</h1>
+            <p class="lead">Modelado estocástico de precios financieros usando Movimiento Browniano Geométrico y simulaciones Monte Carlo.</p>
+        </div>
+    </div>
+
+    <!-- Aquí va TODO el contenido del proyecto original -->
+    <!-- Copiar TODO el contenido del index.html original excepto la estructura base -->
+    <!-- Desde la INTRODUCCIÓN hasta el final de la APLICACIÓN A ACCIONES REALES -->
+    
+    <!-- Para mantener el código limpio, aquí incluiría todo el contenido del index.html original -->
+    <!-- pero sin la estructura HTML completa, solo el contenido entre <body> y </body> -->
+    
+    <div id="finanzas-content">
+        <!-- INTRODUCCIÓN -->
+        <section class="theory-section">
+            <h1>MOVIMIENTO BROWNIANO EN PREDICCIÓN DE PRECIOS FINANCIEROS</h1>
+            
+            <div class="theory-content">
+                <h2>INTRODUCCIÓN</h2>
+                <p>La predicción de precios financieros constituye uno de los desafíos más relevantes en el campo de la inteligencia artificial y la ciencia de datos. Los precios de los activos —acciones, índices, divisas o criptomonedas— fluctúan de manera aparentemente aleatoria, influenciados por factores macroeconómicos, políticos, sociales y psicológicos.</p>
+                
+                <p>Para modelar este comportamiento, se han desarrollado diversas herramientas matemáticas, entre las que destacan los <strong>procesos estocásticos</strong>, capaces de representar fenómenos donde interviene la incertidumbre.</p>
+                
+                <div class="key-idea">
+                    <h4>El Movimiento Browniano como Base Matemática</h4>
+                    <p>El <strong>Movimiento Browniano</strong>, formulado por Norbert Wiener, es la base matemática de muchos modelos estocásticos usados en finanzas. Su versión multiplicativa, conocida como <strong>Movimiento Browniano Geométrico (GBM)</strong>, describe la evolución temporal del precio de un activo incorporando tanto su tendencia media como su volatilidad.</p>
+                    <p>Este modelo constituye el núcleo de modelos más complejos como <strong>Black-Scholes-Merton</strong> para la valoración de opciones financieras.</p>
+                </div>
+                
+                <p>El presente trabajo aplica el Movimiento Browniano a la predicción y simulación de precios financieros, utilizando datos reales obtenidos mediante APIs públicas y técnicas de simulación Monte Carlo en Python.</p>
+                
+                <h3>Objetivos del Proyecto</h3>
+                <div class="properties-grid">
+                    <div class="property">
+                        <h4>Objetivo General</h4>
+                        <p>Aplicar el Movimiento Browniano para modelar y predecir precios financieros, mediante simulación estocástica y análisis de datos históricos.</p>
+                    </div>
+                    <div class="property">
+                        <h4>Objetivos Específicos</h4>
+                        <ul style="text-align: left; color: #cccccc;">
+                            <li>Analizar el comportamiento estocástico de precios históricos</li>
+                            <li>Calcular parámetros estadísticos (μ, σ)</li>
+                            <li>Implementar el modelo GBM en Python</li>
+                            <li>Simular trayectorias futuras mediante Monte Carlo</li>
+                            <li>Visualizar resultados y evaluar capacidad predictiva</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MARCO TEÓRICO - MOVIMIENTO BROWNIANO BÁSICO -->
+        <section class="theory-section">
+            <h1>MARCO TEÓRICO</h1>
+            
+            <div class="theory-content">
+                <h2>INTRODUCCIÓN AL MOVIMIENTO BROWNIANO</h2>
+                <p>El movimiento browniano, también llamado proceso de Wiener, es un fenómeno físico y matemático que describe el movimiento aleatorio de partículas microscópicas suspendidas en un fluido, debido a colisiones constantes con las moléculas.</p>
+                
+                <div class="theory-grid">
+                    <div class="theory-item">
+                        <h3>Descubrimiento</h3>
+                        <p>Fue observado por primera vez por Robert Brown en 1827, al notar que granos de polen se movían de manera irregular en el agua.</p>
+                        
+                        <h3>Características</h3>
+                        <ul>
+                            <li><strong>Continuo:</strong> Aunque parezca que da "saltos", su trayectoria no está fragmentada</li>
+                            <li><strong>Errático:</strong> No tiene una dirección predefinida, es impredecible en cada instante</li>
+                            <li><strong>Aleatorio:</strong> El movimiento resulta de colisiones aleatorias con moléculas</li>
+                            <li><strong>Difusivo:</strong> Las partículas se dispersan con el tiempo</li>
+                            <li><strong>Colisiones:</strong> Las partículas chocan entre sí y con las paredes del recipiente</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="theory-item">
+                        <h3>Simulación de Partículas con Colisiones</h3>
+                        <div class="particles-container">
+                            <canvas id="particles-canvas"></canvas>
+                        </div>
+                        <p class="simulation-caption">Simulación del movimiento browniano: partículas colisionando aleatoriamente en un fluido</p>
+                        
+                    </div>
+                </div>
+
+                <p>En términos modernos el movimiento browniano se interpreta como un <strong>proceso estocástico continuo</strong>:</p>
+                <ul>
+                    <li><strong>Proceso estocástico:</strong> Conjunto de variables aleatorias que describe cómo evoluciona un sistema sujeto al azar</li>
+                    <li><strong>Continuo:</strong> El tiempo puede tomar cualquier valor real (0.1s, 0.11s, 0.111s…)</li>
+                </ul>
+
+                <div class="formula">
+                    <p>Se representa formalmente como:</p>
+                    <div class="math">$$W(t): t \geq 0$$</div>
+                    <p>donde cada \(W(t)\) indica el valor aleatorio del sistema en el instante \(t\).</p>
+                </div>
+            </div>
+
+            <div class="theory-content">
+                <h2>DEFINICIÓN MATEMÁTICA DEL MOVIMIENTO BROWNIANO</h2>
+                <p>Un movimiento browniano estándar o proceso de Wiener se define como un proceso estocástico que cumple las siguientes propiedades:</p>
+
+                <div class="properties-grid">
+                    <div class="property">
+                        <h3>Condición inicial</h3>
+                        <div class="math">$$W(0) = 0$$</div>
+                        <p>El proceso comienza desde el origen.</p>
+                    </div>
+
+                    <div class="property">
+                        <h3>Incrementos independientes</h3>
+                        <div class="math">$$W(t_2) - W(t_1), W(t_3) - W(t_2), \ldots$$</div>
+                        <p>Los cambios en distintos intervalos de tiempo son independientes entre sí.</p>
+                    </div>
+
+                    <div class="property">
+                        <h3>Incrementos normales</h3>
+                        <div class="math">$$W(t) - W(s) \sim N(0, t - s)$$</div>
+                        <p>Los cambios siguen una distribución normal con:</p>
+                        <ul>
+                            <li>Media = 0</li>
+                            <li>Varianza = t-s</li>
+                        </ul>
+                    </div>
+
+                    <div class="property">
+                        <h3>Trayectorias continuas</h3>
+                        <div class="math">$$t \mapsto W(t)$$</div>
+                        <p>Es continua, pero no derivable.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SIMULADOR DE MOVIMIENTO BROWNIANO ESTÁNDAR -->
+        <section class="simulator-section">
+            <h2>SIMULACIÓN DE MOVIMIENTO BROWNIANO ESTÁNDAR</h2>
+            
+            <div class="controls">
+                <div class="control-group">
+                    <div class="control">
+                        <label for="time-steps">Pasos de tiempo:</label>
+                        <input type="number" id="time-steps" value="100" min="10" max="1000">
+                    </div>
+                    
+                    <div class="control">
+                        <label for="volatility">Volatilidad (σ):</label>
+                        <input type="range" id="volatility" min="0.1" max="2" step="0.1" value="1">
+                        <span id="volatility-value">1.0</span>
+                    </div>
+                    
+                    <div class="control">
+                        <label for="drift">Tendencia (μ):</label>
+                        <input type="range" id="drift" min="-0.5" max="0.5" step="0.05" value="0">
+                        <span id="drift-value">0.0</span>
+                    </div>
+                    
+                    <div class="control">
+                        <label for="simulations">Trayectorias:</label>
+                        <input type="number" id="simulations" value="5" min="1" max="20">
+                    </div>
+                </div>
+                
+                <div class="control-buttons">
+                    <button onclick="generateBrownianMotion()" class="btn-primary">Generar Simulación</button>
+                    <button onclick="resetSimulation()" class="btn-secondary">Reiniciar</button>
+                </div>
+            </div>
+
+            <div id="brownian-chart" class="chart"></div>
+            
+            <div class="stats">
+                <h3>Estadísticas de Simulación</h3>
+                <div id="stats-display">
+                    <div class="stat-item">
+                        <span class="stat-label">Desviación estándar:</span>
+                        <span class="stat-value" id="final-std">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Rango final:</span>
+                        <span class="stat-value" id="final-range">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Valor máximo:</span>
+                        <span class="stat-value" id="max-value">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Valor mínimo:</span>
+                        <span class="stat-value" id="min-value">-</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TEORÍA DEL MOVIMIENTO BROWNIANO GEOMÉTRICO -->
+        <section class="theory-section">
+            <div class="theory-content">
+                <h2>MOVIMIENTO BROWNIANO GEOMÉTRICO EN FINANZAS</h2>
+                <p>En el ámbito financiero, se observa que los precios de las acciones no son perfectamente predecibles. Estos fluctúan de manera aparentemente aleatoria, debido a la influencia de múltiples factores, tales como noticias, decisiones de los inversores y condiciones económicas generales.</p>
+                
+                <div class="key-idea">
+                    <h4>Idea principal:</h4>
+                    <p>Es posible modelar el comportamiento de los precios de las acciones mediante un movimiento browniano ajustado, considerando las siguientes características:</p>
+                    <ul>
+                        <li>Los precios de los activos no pueden ser negativos</li>
+                        <li>Las variaciones son proporcionales al valor actual del activo</li>
+                    </ul>
+                </div>
+
+                <p>Estas consideraciones conducen al uso del <strong>Movimiento Browniano Geométrico (GBM)</strong> como modelo estocástico para los precios de los activos financieros.</p>
+
+                <h3>Supuestos del Movimiento Browniano Geométrico (GBM)</h3>
+                <div class="assumptions-grid">
+                    <div class="assumption">
+                        <h4>Precios positivos</h4>
+                        <div class="math">$$S_t > 0$$</div>
+                        <p>Los precios de los activos son siempre positivos</p>
+                    </div>
+                    <div class="assumption">
+                        <h4>Rendimientos normales</h4>
+                        <div class="math">$$\ln(S_{t+\Delta}) - \ln(S_t) $$</div>
+                        <p>Los rendimientos logarítmicos siguen distribución normal</p>
+                    </div>
+                    <div class="assumption">
+                        <h4>Parámetros constantes</h4>
+                        <div class="math">$$\mu, \sigma = \text{constante}$$</div>
+                        <p>Volatilidad y rendimiento medio constantes en el tiempo</p>
+                    </div>
+                    <div class="assumption">
+                        <h4>Incrementos independientes</h4>
+                        <div class="math">$$\Delta S_t \perp \Delta S_s$$</div>
+                        <p>Los cambios pasados no influyen en los futuros</p>
+                    </div>
+                </div>
+
+                <h3>Ecuación del Movimiento Browniano Geométrico (GBM)</h3>
+                <div class="formula">
+                    <p>La dinámica del precio \(S_t\) de un activo se describe mediante:</p>
+                    <div class="math">$$dS_t = \mu S_t  dt + \sigma S_t  dW_t$$</div>
+                </div>
+
+                <div class="parameters-table">
+                    <h4>Interpretación de la ecuación GBM:</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Símbolo</th>
+                                <th>Significado</th>
+                                <th>Interpretación</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>\(S_t\)</td>
+                                <td>Precio del activo</td>
+                                <td>Valor de la acción en el tiempo t</td>
+                            </tr>
+                            <tr>
+                                <td>\(dS_t\)</td>
+                                <td>Cambio infinitesimal</td>
+                                <td>Variación del precio en intervalo pequeño</td>
+                            </tr>
+                            <tr>
+                                <td>\(\mu S_t dt\)</td>
+                                <td>Componente determinista</td>
+                                <td>Tendencia promedio de crecimiento</td>
+                            </tr>
+                            <tr>
+                                <td>\(\sigma S_t dW_t\)</td>
+                                <td>Componente estocástico</td>
+                                <td>Fluctuaciones aleatorias del mercado</td>
+                            </tr>
+                            <tr>
+                                <td>\(dW_t\)</td>
+                                <td>Incremento browniano</td>
+                                <td>Aleatoriedad inherente al mercado</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Transformación Logarítmica y Cálculo de Itô</h3>
+                <p>Para asegurar que los precios sean positivos y simplificar el análisis, se define:</p>
+                <div class="formula">
+                    <div class="math">$$X_t = \ln(S_t)$$</div>
+                </div>
+
+                <p>Aplicando el <strong>cálculo de Itô</strong> a \(f(S_t) = \ln(S_t)\):</p>
+                <div class="formula">
+                    <div class="math">$$d(\ln S_t) = \frac{1}{S_t} dS_t - \frac{1}{2} \frac{1}{S_t^2} (dS_t)^2$$</div>
+                </div>
+
+                <p>Sustituyendo la ecuación GBM y considerando \((dW_t)^2 = dt\):</p>
+                <div class="formula">
+                    <div class="math">$$d(\ln S_t) = \left(\mu - \frac{1}{2}\sigma^2\right) dt + \sigma dW_t$$</div>
+                </div>
+
+                <h3>Solución Analítica del GBM</h3>
+                <p>Integrando la ecuación anterior se obtiene la solución:</p>
+                <div class="formula">
+                    <div class="math">$$S_t = S_0 \cdot e^{\left(\mu - \frac{1}{2}\sigma^2\right)t + \sigma W_t}$$</div>
+                </div>
+
+                <div class="solution-components">
+                    <div class="component">
+                        <h4>Componente Determinista</h4>
+                        <div class="math">$$\left(\mu - \frac{1}{2}\sigma^2\right)t$$</div>
+                        <p>Tendencia promedio ajustada por volatilidad</p>
+                    </div>
+                    <div class="component">
+                        <h4>Componente Estocástico</h4>
+                        <div class="math">$$\sigma W_t$$</div>
+                        <p>Fluctuaciones aleatorias del mercado</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ESTIMACIÓN DE PARÁMETROS -->
+        <section class="theory-section">
+            <div class="theory-content">
+                <h2>ESTIMACIÓN DE PARÁMETROS DEL MODELO GBM</h2>
+                <p>Para aplicar el modelo de Movimiento Browniano Geométrico a datos reales, es necesario estimar los parámetros <strong>μ</strong> (rendimiento medio) y <strong>σ</strong> (volatilidad) a partir de datos históricos de precios.</p>
+
+                <h3>Procedimiento de Estimación</h3>
+                
+                <div class="theory-grid">
+                    <div class="theory-item">
+                        <h4>1. Cálculo de Rendimientos Logarítmicos</h4>
+                        <p>El primer paso consiste en calcular los rendimientos logarítmicos diarios a partir de los precios históricos:</p>
+                        <div class="formula">
+                            <div class="math">$$r_i = \ln\left(\frac{S_{t_{i+1}}}{S_{t_i}}\right) = \ln(S_{t_{i+1}}) - \ln(S_{t_i})$$</div>
+                        </div>
+                        <p>donde:</p>
+                        <ul>
+                            <li>\(S_{t_i}\) es el precio en el día \(i\)</li>
+                            <li>\(S_{t_{i+1}}\) es el precio en el día siguiente</li>
+                            <li>\(r_i\) es el rendimiento logarítmico diario</li>
+                        </ul>
+                        <p><strong>Ventaja:</strong> Los rendimientos logarítmicos son aditivos en el tiempo y permiten trabajar con distribuciones normales.</p>
+                    </div>
+
+                    <div class="theory-item">
+                        <h4>2. Estimación de la Volatilidad (σ)</h4>
+                        <p>La volatilidad se estima como la desviación estándar de los rendimientos logarítmicos diarios, luego anualizada:</p>
+                        <div class="formula">
+                            <div class="math">$$\hat{\sigma}_{\text{día}} = \sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(r_i - \bar{r})^2}$$</div>
+                        </div>
+                        <div class="formula">
+                            <div class="math">$$\hat{\sigma}_{\text{año}} = \hat{\sigma}_{\text{día}} \times \sqrt{252}$$</div>
+                        </div>
+                        <p>donde 252 representa los días de trading en un año.</p>
+                        <p><strong>Interpretación:</strong> Una volatilidad del 20% anual significa que el precio puede variar aproximadamente un 20% en cualquier dirección durante un año.</p>
+                    </div>
+
+                    <div class="theory-item">
+                        <h4>3. Estimación del Rendimiento Medio (μ)</h4>
+                        <p>El rendimiento medio se calcula como el promedio de los rendimientos logarítmicos diarios, luego anualizado:</p>
+                        <div class="formula">
+                            <div class="math">$$\hat{\mu}_{\text{día}} = \frac{1}{n}\sum_{i=1}^{n} r_i$$</div>
+                        </div>
+                        <div class="formula">
+                            <div class="math">$$\hat{\mu}_{\text{año}} = \hat{\mu}_{\text{día}} \times 252$$</div>
+                        </div>
+                        <p><strong>Nota importante:</strong> En la fórmula GBM, el término de corrección \(-\frac{1}{2}\sigma^2\) ajusta el crecimiento esperado debido a la naturaleza logarítmica del proceso.</p>
+                    </div>
+
+                    <div class="theory-item">
+                        <h4>4. Validación de Supuestos</h4>
+                        <p>Antes de aplicar el modelo, es importante verificar que los datos cumplan con los supuestos del GBM:</p>
+                        <ul>
+                            <li><strong>Normalidad:</strong> Los rendimientos logarítmicos deben seguir una distribución normal (verificable con histogramas o tests estadísticos)</li>
+                            <li><strong>Estacionariedad:</strong> La media y varianza deben ser constantes en el tiempo</li>
+                            <li><strong>Independencia:</strong> Los rendimientos no deben estar autocorrelacionados</li>
+                        </ul>
+                        <p><strong>Limitación:</strong> En la práctica, estos supuestos rara vez se cumplen perfectamente, lo que limita la precisión del modelo.</p>
+                    </div>
+                </div>
+
+                <div class="key-idea">
+                    <h4>Ejemplo Práctico:</h4>
+                    <p>Si una acción tiene un precio de $100 hoy y queremos estimar sus parámetros:</p>
+                    <ul>
+                        <li>Recopilamos precios históricos diarios del último año (252 días)</li>
+                        <li>Calculamos 251 rendimientos logarítmicos diarios</li>
+                        <li>Si la desviación estándar de estos rendimientos es 0.0126, entonces: \(\hat{\sigma} = 0.0126 \times \sqrt{252} = 0.20\) (20% anual)</li>
+                        <li>Si la media de los rendimientos es 0.0004, entonces: \(\hat{\mu} = 0.0004 \times 252 = 0.10\) (10% anual)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- MÉTODO DE MONTE CARLO -->
+        <section class="theory-section">
+            <div class="theory-content">
+                <h2>MÉTODO DE MONTE CARLO PARA SIMULACIÓN</h2>
+                <p>El método de Monte Carlo es una técnica computacional que utiliza muestreo aleatorio repetido para obtener resultados numéricos. En el contexto del GBM, permite generar múltiples trayectorias posibles de precios futuros.</p>
+
+                <h3>Fundamento del Método</h3>
+                <p>El método de Monte Carlo se basa en la <strong>Ley de los Grandes Números</strong>: al realizar un gran número de simulaciones independientes, el promedio de los resultados converge al valor esperado teórico.</p>
+
+                <div class="properties-grid">
+                    <div class="property">
+                        <h3>Algoritmo de Simulación</h3>
+                        <p>Para simular una trayectoria de precio usando GBM:</p>
+                        <ol style="text-align: left; color: #cccccc; margin: 15px 0;">
+                            <li>Inicializar: \(S_0\) = precio actual</li>
+                            <li>Para cada paso de tiempo \(t = 1, 2, ..., T\):</li>
+                            <li style="margin-left: 20px;">Generar \(Z \sim N(0,1)\) (número aleatorio normal estándar)</li>
+                            <li style="margin-left: 20px;">Calcular: \(S_t = S_{t-1} \exp\left((\mu - \frac{1}{2}\sigma^2)\Delta t + \sigma\sqrt{\Delta t} Z\right)\)</li>
+                            <li>Repetir pasos 2-4 para múltiples trayectorias</li>
+                        </ol>
+                    </div>
+
+                    <div class="property">
+                        <h3>Ventajas del Método</h3>
+                        <ul style="text-align: left; color: #cccccc;">
+                            <li><strong>Flexibilidad:</strong> Permite modelar procesos complejos sin solución analítica</li>
+                            <li><strong>Visualización:</strong> Genera múltiples escenarios posibles para análisis de riesgo</li>
+                            <li><strong>Precisión:</strong> Aumenta con el número de simulaciones</li>
+                            <li><strong>Aplicabilidad:</strong> Útil para valoración de opciones, cálculo de VaR, y gestión de riesgo</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Interpretación de Resultados</h3>
+                <div class="theory-grid">
+                    <div class="theory-item">
+                        <h4>Distribución de Precios Finales</h4>
+                        <p>Al finalizar todas las simulaciones, obtenemos una distribución de precios posibles en el horizonte temporal. Esta distribución:</p>
+                        <ul>
+                            <li>Permite calcular el <strong>precio esperado</strong>: promedio de todos los precios finales</li>
+                            <li>Proporciona <strong>intervalos de confianza</strong>: percentiles 5% y 95% indican el rango probable</li>
+                            <li>Estima <strong>probabilidades</strong>: porcentaje de simulaciones donde el precio supera cierto umbral</li>
+                        </ul>
+                    </div>
+
+                    <div class="theory-item">
+                        <h4>Valor en Riesgo (VaR)</h4>
+                        <p>El VaR es una medida de riesgo que indica la pérdida máxima esperada con un nivel de confianza dado (ej: 95%).</p>
+                        <div class="formula">
+                            <div class="math">$$\text{VaR}_{95\%} = S_0 - P_{5\%}$$</div>
+                        </div>
+                        <p>donde \(P_{5\%}\) es el percentil 5 de la distribución de precios finales.</p>
+                        <p><strong>Ejemplo:</strong> Si \(S_0 = \$100\) y \(P_{5\%} = \$80\), entonces \(\text{VaR}_{95\%} = \$20\), indicando que hay un 5% de probabilidad de perder más de $20.</p>
+                    </div>
+                </div>
+
+                <div class="key-idea">
+                    <h4>Número de Simulaciones Recomendado</h4>
+                    <p>El error de estimación en Monte Carlo disminuye con la raíz cuadrada del número de simulaciones:</p>
+                    <div class="formula">
+                        <div class="math">$$\text{Error} \propto \frac{1}{\sqrt{N}}$$</div>
+                    </div>
+                    <p>donde \(N\) es el número de simulaciones. Por lo tanto:</p>
+                    <ul>
+                        <li><strong>100 simulaciones:</strong> Error aproximado del 10%</li>
+                        <li><strong>1,000 simulaciones:</strong> Error aproximado del 3%</li>
+                        <li><strong>10,000 simulaciones:</strong> Error aproximado del 1%</li>
+                    </ul>
+                    <p>En la práctica, entre 1,000 y 10,000 simulaciones suelen ser suficientes para la mayoría de aplicaciones financieras.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- EJEMPLOS CON ACCIONES REALES -->
+        <section class="simulator-section">
+            <h2>Ejemplo Real: Componentes Determinista vs Estocástico</h2>
+            <p>En este ejemplo se utilizan datos históricos reales para ilustrar cómo el componente determinista (tendencia media) y el componente estocástico (ruido aleatorio) afectan la evolución del precio. La tendencia determinista corresponde al valor esperado bajo el GBM, mientras que la trayectoria simulada incorpora las fluctuaciones generadas por el movimiento browniano.</p>
+
+            <div class="controls">
+                <div class="control-group">
+                    <div class="control">
+                        <label for="example-ticker">Activo de ejemplo:</label>
+                        <select id="example-ticker">
+                            <option value="AAPL">Apple (AAPL)</option>
+                            <option value="MSFT">Microsoft (MSFT)</option>
+                            <option value="AMZN">Amazon (AMZN)</option>
+                            <option value="TSLA">Tesla (TSLA)</option>
+                            <option value="NVDA">NVIDIA (NVDA)</option>
+                            <option value="META">Meta (META)</option>
+                            <option value="GOOGL">Google (GOOGL)</option>
+                            <option value="BTC-USD">Bitcoin (BTC-USD)</option>
+                        </select>
+                    </div>
+                    <div class="control">
+                        <label for="example-days">Horizonte (días hábiles):</label>
+                        <input type="number" id="example-days" min="20" max="252" value="90">
+                    </div>
+                    <div class="control">
+                        <label>Simulaciones Monte Carlo:</label>
+                        <input type="number" id="example-simulations" min="50" max="1000" value="200">
+                    </div>
+                </div>
+
+                <div class="control-buttons">
+                    <button id="example-run" class="btn-primary">Actualizar ejemplo</button>
+                </div>
+                <div id="example-status" class="example-status">-</div>
+            </div>
+
+            <div id="deterministic-stochastic-chart" class="chart"></div>
+            <p class="simulation-caption">La línea verde muestra el histórico reciente, la línea ámbar representa la tendencia determinista esperada y las líneas fucsia/azul ilustran el promedio y una trayectoria simulada con ruido estocástico.</p>
+
+            <div id="stochastic-component-chart" class="chart"></div>
+            <p class="simulation-caption">La gráfica destaca la desviación porcentual que introduce el componente estocástico respecto al comportamiento determinista.</p>
+
+            <div class="stats">
+                <h3>Métricas del Ejemplo</h3>
+                <div id="example-stats" class="example-stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-label">Precio determinista final (E[S<sub>t</sub>]):</span>
+                        <span class="stat-value" id="example-drift-final">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Precio simulado final:</span>
+                        <span class="stat-value" id="example-random-final">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Aporte estocástico:</span>
+                        <span class="stat-value" id="example-deviation">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Aporte estocástico (%):</span>
+                        <span class="stat-value" id="example-deviation-percent">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Rendimiento anual (μ):</span>
+                        <span class="stat-value" id="example-mu">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Volatilidad anual (σ):</span>
+                        <span class="stat-value" id="example-sigma">-</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LIMITACIONES Y MEJORAS -->
+        <section class="theory-section">
+            <div class="theory-content">
+                <h2>LIMITACIONES DEL MODELO GBM Y ALTERNATIVAS</h2>
+                <p>Aunque el Movimiento Browniano Geométrico es ampliamente utilizado y proporciona una base sólida para el modelado financiero, presenta limitaciones importantes que deben considerarse en aplicaciones prácticas.</p>
+
+                <h3>Limitaciones Principales</h3>
+                
+                <div class="assumptions-grid">
+                    <div class="assumption" style="background: #3d2d2d; border-left: 4px solid #f44336;">
+                        <h4>Volatilidad Constante</h4>
+                        <p>El modelo asume que la volatilidad \(\sigma\) es constante en el tiempo. Sin embargo, en la realidad:</p>
+                        <ul style="text-align: left; font-size: 0.95em;">
+                            <li>La volatilidad cambia con el tiempo (volatilidad estocástica)</li>
+                            <li>Existen períodos de alta y baja volatilidad (volatility clustering)</li>
+                            <li>Los mercados muestran "sonrisas de volatilidad" en opciones</li>
+                        </ul>
+                        <p style="margin-top: 10px;"><strong>Alternativa:</strong> Modelos de volatilidad estocástica (Heston, GARCH)</p>
+                    </div>
+
+                    <div class="assumption" style="background: #3d2d2d; border-left: 4px solid #f44336;">
+                        <h4>Distribución Normal</h4>
+                        <p>El GBM asume que los rendimientos siguen una distribución normal, pero los mercados reales muestran:</p>
+                        <ul style="text-align: left; font-size: 0.95em;">
+                            <li><strong>Colas pesadas:</strong> Eventos extremos más frecuentes de lo esperado</li>
+                            <li><strong>Asimetría:</strong> Distribuciones no simétricas</li>
+                            <li><strong>Kurtosis alta:</strong> Mayor concentración en los extremos</li>
+                        </ul>
+                        <p style="margin-top: 10px;"><strong>Alternativa:</strong> Distribuciones t de Student, distribuciones estables, modelos de salto</p>
+                    </div>
+
+                    <div class="assumption" style="background: #3d2d2d; border-left: 4px solid #f44336;">
+                        <h4>Ausencia de Saltos</h4>
+                        <p>El modelo no contempla cambios bruscos de precio causados por:</p>
+                        <ul style="text-align: left; font-size: 0.95em;">
+                            <li>Anuncios corporativos inesperados</li>
+                            <li>Crisis financieras</li>
+                            <li>Eventos políticos o económicos</li>
+                        </ul>
+                        <p style="margin-top: 10px;"><strong>Alternativa:</strong> Modelo de Merton (GBM con saltos), procesos de Lévy</p>
+                    </div>
+
+                    <div class="assumption" style="background: #3d2d2d; border-left: 4px solid #f44336;">
+                        <h4>Incrementos Independientes</h4>
+                        <p>El modelo asume que los cambios de precio son independientes, ignorando:</p>
+                        <ul style="text-align: left; font-size: 0.95em;">
+                            <li>Autocorrelación en rendimientos</li>
+                            <li>Efectos de memoria a largo plazo</li>
+                            <li>Dependencias no lineales</li>
+                        </ul>
+                        <p style="margin-top: 10px;"><strong>Alternativa:</strong> Modelos ARIMA, modelos de regímenes cambiantes</p>
+                    </div>
+                </div>
+
+                <h3>Modelos Alternativos Avanzados</h3>
+                <div class="theory-grid">
+                    <div class="theory-item">
+                        <h4>Modelo de Heston (Volatilidad Estocástica)</h4>
+                        <p>Extiende el GBM permitiendo que la volatilidad siga su propio proceso estocástico:</p>
+                        <div class="formula">
+                            <div class="math">$$dS_t = \mu S_t dt + \sqrt{V_t} S_t dW_1$$</div>
+                            <div class="math">$$dV_t = \kappa(\theta - V_t)dt + \sigma_v \sqrt{V_t} dW_2$$</div>
+                        </div>
+                        <p>donde \(V_t\) es la varianza instantánea y \(dW_1, dW_2\) son procesos brownianos correlacionados.</p>
+                    </div>
+
+                    <div class="theory-item">
+                        <h4>Modelo de Merton (GBM con Saltos)</h4>
+                        <p>Incorpora saltos aleatorios en el precio:</p>
+                        <div class="formula">
+                            <div class="math">$$dS_t = \mu S_t dt + \sigma S_t dW_t + S_t dJ_t$$</div>
+                        </div>
+                        <p>donde \(dJ_t\) representa un proceso de salto (generalmente Poisson compuesto).</p>
+                    </div>
+
+                    <div class="theory-item">
+                        <h4>Modelos GARCH</h4>
+                        <p>Modelan la volatilidad como una función de volatilidades y rendimientos pasados:</p>
+                        <div class="formula">
+                            <div class="math">$$\sigma_t^2 = \omega + \alpha r_{t-1}^2 + \beta \sigma_{t-1}^2$$</div>
+                        </div>
+                        <p>Captura el fenómeno de "agrupamiento de volatilidad" observado en mercados reales.</p>
+                    </div>
+
+                    <div class="theory-item">
+                        <h4>Modelos de Aprendizaje Automático</h4>
+                        <p>Redes neuronales, LSTM, y otros modelos de ML pueden capturar patrones no lineales y dependencias complejas que los modelos estocásticos tradicionales no pueden modelar.</p>
+                        <p><strong>Ventaja:</strong> Mayor flexibilidad para adaptarse a datos reales.</p>
+                        <p><strong>Desventaja:</strong> Menor interpretabilidad y riesgo de sobreajuste.</p>
+                    </div>
+                </div>
+
+                <div class="conclusion">
+                    <h4>Conclusión sobre Limitaciones</h4>
+                    <p>El modelo GBM es una excelente <strong>aproximación inicial</strong> y proporciona intuición valiosa sobre el comportamiento de precios. Sin embargo, para aplicaciones profesionales que requieren alta precisión, es recomendable considerar modelos más sofisticados que capturen las características observadas en los mercados reales, como volatilidad estocástica, saltos, y distribuciones no normales.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SIMULADOR DE MOVIMIENTO BROWNIANO GEOMÉTRICO -->
+        <section class="simulator-section">
+            <h2>SIMULACIÓN DE MOVIMIENTO BROWNIANO GEOMÉTRICO</h2>
+            
+            <div class="controls">
+                <div class="control-group">
+                    <div class="control">
+                        <label for="gbm-time-steps">Pasos de tiempo:</label>
+                        <input type="number" id="gbm-time-steps" value="100" min="10" max="1000">
+                    </div>
+                    
+                    <div class="control">
+                        <label for="gbm-volatility">Volatilidad (σ):</label>
+                        <input type="range" id="gbm-volatility" min="0.1" max="1" step="0.05" value="0.2">
+                        <span id="gbm-volatility-value">0.2</span>
+                    </div>
+                    
+                    <div class="control">
+                        <label for="gbm-drift">Rendimiento (μ):</label>
+                        <input type="range" id="gbm-drift" min="-0.2" max="0.5" step="0.05" value="0.1">
+                        <span id="gbm-drift-value">0.1</span>
+                    </div>
+                    
+                    <div class="control">
+                        <label for="gbm-initial-price">Precio inicial:</label>
+                        <input type="number" id="gbm-initial-price" value="100" min="1" max="1000">
+                    </div>
+
+                    <div class="control">
+                        <label for="gbm-simulations">Trayectorias:</label>
+                        <input type="number" id="gbm-simulations" value="10" min="1" max="50">
+                    </div>
+                </div>
+                
+                <div class="control-buttons">
+                    <button onclick="generateGBMSimulation()" class="btn-primary">Generar Simulación GBM</button>
+                    <button onclick="resetGBMSimulation()" class="btn-secondary">Reiniciar</button>
+                </div>
+            </div>
+
+            <div id="gbm-chart" class="chart"></div>
+            
+            <div class="stats">
+                <h3>Estadísticas de Simulación GBM</h3>
+                <div id="gbm-stats-display">
+                    <div class="stat-item">
+                        <span class="stat-label">Precio esperado final:</span>
+                        <span class="stat-value" id="gbm-expected-price">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Volatilidad final:</span>
+                        <span class="stat-value" id="gbm-final-vol">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Probabilidad de ganancia:</span>
+                        <span class="stat-value" id="gbm-profit-prob">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Ratio Sharpe:</span>
+                        <span class="stat-value" id="gbm-sharpe">-</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- APLICACIÓN A ACCIONES REALES -->
+        <section class="simulator-section">
+            <h2>APLICACIÓN A ACCIONES REALES - PRONÓSTICO DE PRECIOS</h2>
+            
+            <div class="controls">
+                <div class="control-group">
+                    <div class="control">
+                        <label for="stock-select">Seleccionar Acción:</label>
+                        <select id="stock-select">
+                            <option value="AAPL">Apple (AAPL)</option>
+                            <option value="GOOGL">Google (GOOGL)</option>
+                            <option value="MSFT">Microsoft (MSFT)</option>
+                            <option value="TSLA">Tesla (TSLA)</option>
+                            <option value="AMZN">Amazon (AMZN)</option>
+                            <option value="META">Meta (META)</option>
+                            <option value="NVDA">NVIDIA (NVDA)</option>
+                            <option value="BTC-USD">Bitcoin (BTC-USD)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="control">
+                        <label for="forecast-days">Días a predecir:</label>
+                        <input type="number" id="forecast-days" value="30" min="5" max="365">
+                    </div>
+                    
+                    <div class="control">
+                        <label for="mc-simulations">Simulaciones Monte Carlo:</label>
+                        <input type="number" id="mc-simulations" value="100" min="10" max="1000">
+                    </div>
+                    
+                    <div class="control">
+                        <label for="confidence-level">Nivel de confianza:</label>
+                        <select id="confidence-level">
+                            <option value="90">90%</option>
+                            <option value="95" selected>95%</option>
+                            <option value="99">99%</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="control-buttons">
+                    <button onclick="loadStockDataAndSimulate()" class="btn-primary">Cargar y Simular</button>
+                    <button onclick="resetStockSimulation()" class="btn-secondary">Reiniciar</button>
+                </div>
+            </div>
+
+            <div class="parameters-display">
+                <h3>Parámetros Estimados</h3>
+                <div id="stock-parameters">
+                    <div class="param-item">
+                        <span class="param-label">Precio actual:</span>
+                        <span class="param-value" id="current-price">-</span>
+                    </div>
+                    <div class="param-item">
+                        <span class="param-label">Rendimiento anual (μ):</span>
+                        <span class="param-value" id="annual-return">-</span>
+                    </div>
+                    <div class="param-item">
+                        <span class="param-label">Volatilidad anual (σ):</span>
+                        <span class="param-value" id="annual-volatility">-</span>
+                    </div>
+                    <div class="param-item">
+                        <span class="param-label">Última actualización:</span>
+                        <span class="param-value" id="last-update">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="stock-chart" class="chart"></div>
+            
+            <div class="stats">
+                <h3>Pronóstico de Precios</h3>
+                <div id="forecast-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Precio esperado:</span>
+                        <span class="stat-value" id="expected-price">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Intervalo de confianza:</span>
+                        <span class="stat-value" id="confidence-interval">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Probabilidad de ganancia:</span>
+                        <span class="stat-value" id="profit-probability">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">VaR (95%):</span>
+                        <span class="stat-value" id="var">-</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+
+<!-- CARGAR MATHJAX DE FORMA DIFERENTE para evitar error -->
+<script>
+    window.MathJax = {
+        tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']]
+        },
+        startup: {
+            pageReady: () => {
+                return MathJax.startup.defaultPageReady().then(() => {
+                    console.log('MathJax inicializado');
+                });
+            }
+        }
+    };
+</script>
+<!-- Plotly.js -->
+<script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
+<!-- MathJax para fórmulas -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.0/es5/tex-mml-chtml.js"></script>
+
+<!-- Scripts específicos para finanzas -->
+<script src="{{ url_for('static', filename='js/finanzas/brownian.js') }}"></script>
+<script src="{{ url_for('static', filename='js/finanzas/particles.js') }}"></script>
+<script src="{{ url_for('static', filename='js/finanzas/gbm_simulator.js') }}"></script>
+<script src="{{ url_for('static', filename='js/finanzas/stock_simulator.js') }}"></script>
+<script src="{{ url_for('static', filename='js/finanzas/init.js') }}"></script>
+
+
+<script>
+console.log("=== DIAGNÓSTICO FINANZAS ===");
+console.log("Plotly disponible:", typeof Plotly !== 'undefined');
+console.log("Funciones cargadas:");
+console.log("- generateBrownianMotion:", typeof generateBrownianMotion);
+console.log("- loadDeterministicStochasticExample:", typeof loadDeterministicStochasticExample);
+console.log("- loadStockDataAndSimulate:", typeof loadStockDataAndSimulate);
+console.log("Elementos DOM:");
+console.log("#deterministic-stochastic-chart:", document.getElementById('deterministic-stochastic-chart'));
+console.log("#stochastic-component-chart:", document.getElementById('stochastic-component-chart'));
+
+// Test directo de API
+fetch('/finanzas/api/stock-data/AAPL')
+    .then(response => {
+        console.log("API Test - Status:", response.status);
+        if (response.ok) {
+            return response.json();
+        }
+        throw new Error(`HTTP ${response.status}`);
+    })
+    .then(data => console.log("API Test - Respuesta recibida:", data ? "OK" : "Empty"))
+    .catch(error => console.error("API Test - Error:", error.message));
+</script>
+{% endblock %}

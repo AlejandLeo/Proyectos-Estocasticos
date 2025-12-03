@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio - Proyectos Integrados{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <!-- Hero Section -->
+    <div class="row align-items-center mb-5">
+        <div class="col-lg-6">
+            <h1 class="display-4 fw-bold mb-3">Proyectos Integrados</h1>
+            <p class="lead mb-4">
+                Tres proyectos académicos implementados en una plataforma web unificada,
+                utilizando Flask, Python y tecnologías modernas de visualización.
+            </p>
+            <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+                <a href="#proyectos" class="btn btn-primary btn-lg px-4 me-md-2">
+                    <i class="fas fa-rocket me-2"></i>Ver Proyectos
+                </a>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card bg-dark text-white">
+                <div class="card-body text-center">
+                    <i class="fas fa-project-diagram display-1 mb-3"></i>
+                    <h3>Plataforma Unificada</h3>
+                    <p>Accede a tres proyectos desde una sola interfaz</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Proyectos -->
+    <section id="proyectos" class="my-5">
+        <h2 class="text-center mb-4">Nuestros Proyectos</h2>
+        <div class="row g-4">
+            {% for proyecto in proyectos %}
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-lg">
+                    <div class="card-body text-center p-4">
+                        <div class="mb-3">
+                            <i class="fas fa-{{ proyecto.icono }} fa-3x text-{{ proyecto.color }}"></i>
+                        </div>
+                        <h3 class="card-title h4 mb-3">{{ proyecto.titulo }}</h3>
+                        <p class="card-text text-muted mb-4">{{ proyecto.descripcion }}</p>
+                        <a href="{{ proyecto.ruta }}" 
+                           class="btn btn-outline-{{ proyecto.color }} stretched-link">
+                            Explorar Proyecto
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}

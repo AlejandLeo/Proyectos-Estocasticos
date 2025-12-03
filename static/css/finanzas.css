@@ -1,0 +1,158 @@
+/* Estilos específicos para el proyecto de finanzas */
+
+/* Teoría */
+.theory-section {
+    background: #2d2d2d;
+    padding: 35px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    border: 1px solid #404040;
+}
+
+.theory-section h1 {
+    color: #ffffff;
+    text-align: center;
+    margin-bottom: 35px;
+    font-size: 2.4em;
+    font-weight: 700;
+    border-bottom: 2px solid #555;
+    padding-bottom: 15px;
+}
+
+.theory-section h2 {
+    color: #ffffff;
+    margin: 30px 0 20px 0;
+    font-size: 1.8em;
+    font-weight: 600;
+    border-left: 4px solid #666;
+    padding-left: 15px;
+}
+
+/* Simulador */
+.simulator-section {
+    background: #2d2d2d;
+    padding: 35px;
+    border-radius: 8px;
+    border: 1px solid #404040;
+    margin-bottom: 30px;
+}
+
+.simulator-section h2 {
+    color: #ffffff;
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2em;
+    font-weight: 600;
+    border-bottom: 1px solid #555;
+    padding-bottom: 12px;
+}
+
+/* Gráficos */
+.chart {
+    height: 500px;
+    background: #1a1a1a;
+    border-radius: 6px;
+    margin-bottom: 25px;
+    border: 1px solid #444;
+}
+
+/* Controles */
+.controls {
+    background: #363636;
+    padding: 25px;
+    border-radius: 6px;
+    margin-bottom: 25px;
+    border: 1px solid #444;
+}
+
+.control-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.control {
+    margin-bottom: 15px;
+}
+
+.control label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #ffffff;
+    display: block;
+}
+
+.control input, .control select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #555;
+    border-radius: 4px;
+    background: #2d2d2d;
+    color: #ffffff;
+}
+
+.control-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+/* Botones específicos */
+.btn-finanzas {
+    background: #555;
+    color: white;
+    border: 1px solid #666;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-finanzas:hover {
+    background: #666;
+}
+
+/* Stats */
+.stats {
+    background: #363636;
+    padding: 20px;
+    border-radius: 6px;
+    border: 1px solid #444;
+    margin-top: 20px;
+}
+
+.stat-item {
+    background: #2d2d2d;
+    padding: 15px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.stat-label {
+    font-weight: 600;
+    color: #cccccc;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.stat-value {
+    font-size: 1.2em;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .theory-section, .simulator-section {
+        padding: 20px;
+    }
+    
+    .control-group {
+        grid-template-columns: 1fr;
+    }
+    
+    .chart {
+        height: 400px;
+    }
+}

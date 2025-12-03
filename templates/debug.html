@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug - Sistema Finanzas</title>
+    <style>
+        body { font-family: monospace; margin: 20px; }
+        .success { color: green; }
+        .error { color: red; }
+        .warning { color: orange; }
+        pre { background: #f4f4f4; padding: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Diagnóstico Sistema Finanzas</h1>
+    
+    <h2>Rutas Flask Registradas</h2>
+    <ul>
+        {% for route in routes %}
+        <li><strong>{{ route.endpoint }}</strong>: {{ route.rule }}</li>
+        {% endfor %}
+    </ul>
+    
+    <h2>Probar APIs</h2>
+    <div>
+        <button onclick="testAPI('AAPL')">Test API AAPL</button>
+        <button onclick="testAPI('MSFT')">Test API MSFT</button>
+        <button onclick="testAPI('BTC-USD')">Test API BTC-USD</button>
+        <button onclick="testAPI('TEST')">Test API Error</button>
+    </div>
+    
+    <div id="result" style="margin-top: 20px;"></div>
+    
+    <script>
+    async function testAPI(ticker) {
+        const resultDiv = document.getElementById('result');
+        resultDiv.innerHTML = `<p>Probando /finanzas/api/stock-data/${ticker}...</p>`;
+        
+        try {
+            const response = await fetch(`/finanzas/api/stock-data/${ticker}`);
+            const data = await response.json();
+            
+            resultDiv.innerHTML = `
+                <h3 class="${response.ok ? 'success' : 'error'}">
+                    Status: ${response.status} ${response.statusText}
+                </h3>
+                <pre>${JSON.stringify(data, null, 2)}</pre>
+                <p><strong>Source:</strong> ${data.source || 'unknown'}</p>
+                <p><strong>Data points:</strong> ${data.historicalData ? data.historicalData.length : 0}</p>
+            `;
+        } catch (error) {
+            resultDiv.innerHTML = `<p class="error">Error: ${error.message}</p>`;
+        }
+    }
+    
+    // Auto-test al cargar
+    window.addEventListener('load', () => testAPI('AAPL'));
+    </script>
+</body>
+</html>
