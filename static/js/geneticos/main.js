@@ -46,15 +46,62 @@ class AnalizadorGenetico {
         }
     }
     
+    // async simularMarkov(orden, longitud) {
+    //     try {
+    //         const response = await fetch(`${this.baseURL}/simular-markov`, {
+    //             method: 'POST',
+    //             headers: { 'Content-Type': 'application/json' },
+    //             body: JSON.stringify({ orden, longitud })
+    //         });
+            
+    //         const data = await response.json();
+            
+    //         if (data.status === 'success') {
+    //             this.resultadosMarkov = data;
+    //             this.mostrarSecuenciaSimulada(data);
+    //             this.mostrarComparacionFrecuencias(data);
+                
+    //             // Cargar y mostrar matriz correspondiente
+    //             const tipoMatriz = document.getElementById('tipo-matriz').value;
+    //             if (tipoMatriz === '1') {
+    //                 this.mostrarMatriz1erOrden();
+    //             } else {
+    //                 this.mostrarMatriz2doOrden();
+    //             }
+                
+    //             return data;
+    //         }
+    //         throw new Error('Error en simulación Markov');
+    //     } catch (error) {
+    //         console.error('Error en simulación:', error);
+    //         this.mostrarError('markov', error.message);
+    //         return null;
+    //     }
+    // }
+
     async simularMarkov(orden, longitud) {
         try {
+            console.log(`Enviando simulación: orden=${orden}, longitud=${longitud}`);
+            
             const response = await fetch(`${this.baseURL}/simular-markov`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ orden, longitud })
+                body: JSON.stringify({ 
+                    orden: parseInt(orden), 
+                    longitud: parseInt(longitud) 
+                })
             });
             
+            console.log(`Respuesta status: ${response.status}`);
+            
+            if (!response.ok) {
+                const errorText = await response.text();
+                console.error('Error response:', errorText);
+                throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+            }
+            
             const data = await response.json();
+            console.log('Datos recibidos:', data);
             
             if (data.status === 'success') {
                 this.resultadosMarkov = data;
@@ -64,21 +111,113 @@ class AnalizadorGenetico {
                 // Cargar y mostrar matriz correspondiente
                 const tipoMatriz = document.getElementById('tipo-matriz').value;
                 if (tipoMatriz === '1') {
-                    this.mostrarMatriz1erOrden();
+                    await this.mostrarMatriz1erOrden();
                 } else {
-                    this.mostrarMatriz2doOrden();
+                    await this.mostrarMatriz2doOrden();
                 }
                 
+                // Mostrar mensaje de éxito
+                this.mostrarExito('markov', `Simulación completada: ${data.longitud} bases generadas`);
+                
                 return data;
+            } else {
+                throw new Error(data.message || 'Error desconocido en la simulación');
             }
-            throw new Error('Error en simulación Markov');
+            
         } catch (error) {
             console.error('Error en simulación:', error);
-            this.mostrarError('markov', error.message);
+            this.mostrarError('markov', `Error: ${error.message}`);
+            
+            // Intentar usar datos de ejemplo si falla
+            this.usarDatosEjemploMarkov(orden, longitud);
             return null;
         }
     }
-    
+
+    usarDatosEjemploMarkov(orden, longitud) {
+        console.log('Usando datos de ejemplo para Markov');
+        
+        // Generar secuencia de ejemplo
+        const bases = ['A', 'C', 'G', 'U'];
+        let sim_seq = '';
+        
+        for (let i = 0; i < longitud; i++) {
+            sim_seq += bases[Math.floor(Math.random() * 4)];
+        }
+        
+        const counts = {};
+        bases.forEach(b => counts[b] = Math.floor(longitud / 4));
+        
+        const data = {
+            status: 'success',
+            secuencia: sim_seq.substring(0, 200) + "...",
+            longitud: longitud,
+            orden: orden,
+            conteos: counts,
+            frecuencias: { 'A': 0.25, 'C': 0.25, 'G': 0.25, 'U': 0.25 },
+            nota: 'Datos de ejemplo (distribución uniforme)'
+        };
+        
+        this.resultadosMarkov = data;
+        this.mostrarSecuenciaSimulada(data);
+        this.mostrarComparacionFrecuencias(data);
+        this.mostrarMatrizEjemplo();
+    }
+
+    mostrarMatrizEjemplo() {
+        const bases = ['A', 'C', 'G', 'U'];
+        const matriz = [];
+        
+        for (let i = 0; i < 4; i++) {
+            const fila = [];
+            for (let j = 0; j < 4; j++) {
+                fila.push(0.25);
+            }
+            matriz.push(fila);
+        }
+        
+        const trace = {
+            z: matriz,
+            x: bases,
+            y: bases,
+            type: 'heatmap',
+            colorscale: 'Viridis',
+            showscale: true
+        };
+        
+        const layout = {
+            title: 'Matriz de Transición - Ejemplo (Uniforme)',
+            xaxis: { title: 'Base siguiente' },
+            yaxis: { title: 'Base actual' },
+            plot_bgcolor: '#1a1a1a',
+            paper_bgcolor: '#1a1a1a',
+            font: { color: '#ffffff' },
+            height: 400
+        };
+        
+        Plotly.newPlot('grafico-matriz-markov', [trace], layout);
+    }
+
+    mostrarExito(tipo, mensaje) {
+        const contenedores = {
+            'markov': 'secuencia-simulada',
+            'evolucion': 'metricas-evolucion'
+        };
+        
+        const contenedor = contenedores[tipo];
+        if (contenedor) {
+            const el = document.getElementById(contenedor);
+            if (el) {
+                const successDiv = document.createElement('div');
+                successDiv.className = 'alert alert-success mt-2';
+                successDiv.innerHTML = `<i class="fas fa-check-circle me-2"></i>${mensaje}`;
+                el.appendChild(successDiv);
+                
+                // Remover después de 3 segundos
+                setTimeout(() => successDiv.remove(), 3000);
+            }
+        }
+    }
     async simularEvolucion(modelo, tiempo, mu, kappa) {
         try {
             const response = await fetch(`${this.baseURL}/modelos-evolutivos`, {

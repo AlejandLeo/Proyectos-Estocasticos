@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.venv/
+venv/
+env/
+.env
+
+# Flask
+instance/
+.webassets-cache
+
+# Archivos de datos y logs
+temp_sars.fasta
+*.log
+*.sqlite
+*.db
+
+# IDE y editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Cache de Python
+.pytest_cache/
+.coverage
+htmlcov/
